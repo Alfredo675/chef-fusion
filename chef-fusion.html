@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Fusión 🍳✨</title>
+  <style>
+    :root {
+      --morado: #4a154b;
+      --morado-claro: #7c2a7e;
+      --amarillo: #fecb02;
+      --fondo: #1a102f;
+      --blanco: #ffffff;
+      --verde: #2ecc71;
+      --rojo: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle, var(--fondo) 0%, #0d0618 100%);
+      color: var(--blanco);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(40, 20, 70, 0.9);
+      border: 3px solid var(--amarillo);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--amarillo);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    p {
+      color: #ddd;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      background: var(--amarillo);
+      color: #111;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin: 8px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #ffdb33;
+    }
+
+    .btn-secundario {
+      background: var(--morado-claro);
+      color: var(--blanco);
+      border: 2px solid var(--amarillo);
+    }
+
+    .btn-secundario:hover {
+      background: var(--morado);
+    }
+
+    /* Pantalla 1: Personalización */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .avatar-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid transparent;
+      border-radius: 15px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .avatar-card:hover, .avatar-card.selected {
+      border-color: var(--amarillo);
+      background: rgba(254, 203, 2, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .avatar-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: 2px solid var(--amarillo);
+      background: #110822;
+      color: var(--blanco);
+      text-align: center;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    /* Pantalla Cocina */
+    .hud {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(0,0,0,0.4);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .comanda {
+      background: #fff;
+      color: #111;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border-left: 8px solid var(--amarillo);
+      text-align: left;
+    }
+
+    .comanda h3 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+      color: var(--morado);
+    }
+
+    .timer-bar-container {
+      width: 100%;
+      height: 10px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--verde);
+      transition: width 0.1s linear;
+    }
+
+    .plato-actual {
+      min-height: 50px;
+      background: rgba(255,255,255,0.1);
+      border: 2px dashed var(--amarillo);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      margin: 15px 0;
+      font-size: 1.5rem;
+    }
+
+    .ingredientes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .ing-btn {
+      background: var(--morado-claro);
+      border: 2px solid #a348a6;
+      color: white;
+      padding: 12px 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: transform 0.1s;
+    }
+
+    .ing-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Cajas y Poderes */
+    .caja-alerta {
+      background: #ffd700;
+      color: #111;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      animation: pulse 1s infinite;
+      display: none;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .oculto { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 1: CREADOR DE CHEF -->
+  <div class="card" id="screen-setup">
+    <h1>🍳 Chef Fusión ✨</h1>
+    <p>¡Crea tu perfil y salta directo a la cocina!</p>
+
+    <input type="text" id="player-name" placeholder="Escribe tu Nombre de Chef..." maxlength="15">
+
+    <h3>Elige tu Tipo de Chef:</h3>
+    <div class="avatar-grid">
+      <div class="avatar-card selected" onclick="selectAvatar(this, '🧙‍♂️ Chef Brujo')">
+        <span class="avatar-icon">🧙‍♂️</span>
+        <strong>Chef Brujo</strong>
+        <p style="font-size:0.8rem; margin:0; color:#ccc;">Calderos mágicos y chispas</p>
+      </div>
+      <div class="avatar-card" onclick="selectAvatar(this, '🕵️‍♂️ Chef Espía')">
+        <span class="avatar-icon">🕵️‍♂️</span>
+        <strong>Chef Espía</strong>
+        <p style="font-size:0.8rem; margin:0; color:#ccc;">Alta tecnología y sigilo</p>
+      </div>
+      <div class="avatar-card" onclick="selectAvatar(this, '🚀 Chef Astronauta')">
+        <span class="avatar-icon">🚀</span>
+        <strong>Chef Astronauta</strong>
+        <p style="font-size:0.8rem; margin:0; color:#ccc;">Gravedad cero y recetas cósmicas</p>
+      </div>
+      <div class="avatar-card" onclick="selectAvatar(this, '🥷 Chef Ninja')">
+        <span class="avatar-icon">🥷</span>
+        <strong>Chef Ninja</strong>
+        <p style="font-size:0.8rem; margin:0; color:#ccc;">Cortes veloces con katana</p>
+      </div>
+    </div>
+
+    <button class="btn" onclick="guardarPerfil()">¡ENTRAR AL LOBBY! ➡️</button>
+  </div>
+
+  <!-- PANTALLA 2: LOBBY -->
+  <div class="card oculto" id="screen-lobby">
+    <h1>👨‍🍳 LOBBY PRINCIPAL</h1>
+    <p id="saludo-chef"></p>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 350px; margin: 0 auto;">
+      <button class="btn" onclick="iniciarJuego('solo')">👤 Jugar Solo</button>
+      <button class="btn btn-secundario" onclick="crearSala()">👑 Crear Sala Amigos</button>
+      <button class="btn btn-secundario" onclick="unirseSala()">🔑 Unirse con Código</button>
+    </div>
+
+    <div id="codigo-box" style="margin-top: 20px; font-size: 1.3rem; color: var(--amarillo); display: none;"></div>
+  </div>
+
+  <!-- PANTALLA 3: COCINA -->
+  <div class="card oculto" id="screen-game">
+    <div class="hud">
+      <div>💰 Dinero: $<span id="hud-money">0</span></div>
+      <div>🍽️ Platos: <span id="hud-plates">0</span></div>
+      <div>⚡ Poder: <span id="hud-power">Ninguno</span></div>
+    </div>
+
+    <div id="caja-banner" class="caja-alerta" onclick="abrirCajaSorpresa()">
+      🎁 ¡GANASTE UNA CAJA SORPRESA! Toca aquí para abrirla.
+    </div>
+
+    <div class="comanda">
+      <h3 id="order-title">Burger Cósmica</h3>
+      <div id="order-ingredients" style="font-weight: bold; color: #444;">Pan + Carne + Queso</div>
+      <div class="timer-bar-container">
+        <div class="timer-bar" id="order-timer"></div>
+      </div>
+    </div>
+
+    <div><strong>Tu plato actual:</strong></div>
+    <div class="plato-actual" id="plate-slots">
+      <span style="color: #aaa; font-size: 1rem;">Haz clic en los ingredientes abajo...</span>
+    </div>
+
+    <button class="btn" style="background: var(--verde); color: white;" onclick="servirPlato()">🔔 SERVIR PLATO</button>
+    <button class="btn" style="background: var(--rojo); color: white; padding: 12px 15px;" onclick="tirarPlato()">🗑️ Tirar</button>
+    <button class="btn btn-secundario" id="btn-activar-poder" style="display:none;" onclick="usarPoder()">⏱️ ACTIVAR RELOJ CONGELANTE</button>
+
+    <div class="ingredientes-grid">
+      <button class="ing-btn" onclick="addIngrediente('🍞 Pan')">🍞 Pan</button>
+      <button class="ing-btn" onclick="addIngrediente('🥩 Carne')">🥩 Carne</button>
+      <button class="ing-btn" onclick="addIngrediente('🧀 Queso Verde')">🧀 Queso Verde</button>
+      <button class="ing-btn" onclick="addIngrediente('🌮 Tortilla')">🌮 Tortilla</button>
+      <button class="ing-btn" onclick="addIngrediente('🔥 Lava Picante')">🔥 Lava Picante</button>
+      <button class="ing-btn" onclick="addIngrediente('🍩 Masa Dona')">🍩 Masa Dona</button>
+      <button class="ing-btn" onclick="addIngrediente('🌈 Glaseado')">🌈 Glaseado</button>
+      <button class="ing-btn" onclick="addIngrediente('✨ Chispas')">✨ Chispas</button>
+      <button class="ing-btn" onclick="addIngrediente('🌶️ Jalapeño')">🌶️ Jalapeño</button>
+    </div>
+  </div>
+
+  <script>
+    // Variables del Jugador
+    let jugador = {
+      nombre: "Chef",
+      arquetipo: "🧙‍♂️ Chef Brujo",
+      dinero: 0,
+      platosServidos: 0,
+      poderGuardado: null
+    };
+
+    // Recetas Locas
+    const RECETAS = [
+      { nombre: "Burger Cósmica 🌌", ingredientes: ["🍞 Pan", "🥩 Carne", "🧀 Queso Verde"], precio: 25 },
+      { nombre: "Taco Volcán 🔥", ingredientes: ["🌮 Tortilla", "🥩 Carne", "🔥 Lava Picante"], precio: 30 },
+      { nombre: "Dona Estelar 🍩", ingredientes: ["🍩 Masa Dona", "🌈 Glaseado", "✨ Chispas"], precio: 20 }
+    ];
+
+    let pedidoActual = null;
+    let platoEnConstruccion = [];
+    let tiempoPedido = 100;
+    let timerInterval = null;
+    let tiempoRalentizado = false;
+
+    function selectAvatar(element, arquetipo) {
+      document.querySelectorAll('.avatar-card').forEach(c => c.classList.remove('selected'));
+      element.classList.add('selected');
+      jugador.arquetipo = arquetipo;
+    }
+
+    function guardarPerfil() {
+      const nameInput = document.getElementById('player-name').value.trim();
+      if (nameInput) jugador.nombre = nameInput;
+
+      document.getElementById('screen-setup').classList.add('oculto');
+      document.getElementById('screen-lobby').classList.remove('oculto');
+      document.getElementById('saludo-chef').innerText = `¡Bienvenido(a), ${jugador.nombre} (${jugador.arquetipo})!`;
+    }
+
+    function crearSala() {
+      const codigo = "#FUSION-" + Math.floor(100 + Math.random() * 900);
+      const box = document.getElementById('codigo-box');
+      box.style.display = "block";
+      box.innerHTML = `Tu Código de Sala es: <strong>${codigo}</strong><br><small style="color:#ddd;">Pásale este código a tus amigos para que se unan.</small><br><br><button class="btn" onclick="iniciarJuego('amigos')">Iniciar Partida Juntos</button>`;
+    }
+
+    function unirseSala() {
+      const code = prompt("Ingresa el código de la sala de tu amigo (ej: #FUSION-123):");
+      if (code) {
+        alert(`¡Conectado con éxito a la sala ${code.toUpperCase()}!`);
+        iniciarJuego('amigos');
+      }
+    }
+
+    function iniciarJuego(modo) {
+      document.getElementById('screen-lobby').classList.add('oculto');
+      document.getElementById('screen-game').classList.remove('oculto');
+      generarNuevoPedido();
+    }
+
+    function generarNuevoPedido() {
+      pedidoActual = RECETAS[Math.floor(Math.random() * RECETAS.length)];
+      document.getElementById('order-title').innerText = pedidoActual.nombre;
+      document.getElementById('order-ingredients').innerText = "Receta: " + pedidoActual.ingredientes.join(" + ");
+      
+      tiempoPedido = 100;
+      clearInterval(timerInterval);
+      
+      timerInterval = setInterval(() => {
+        let reduccion = tiempoRalentizado ? 0.4 : 1.2;
+        tiempoPedido -= reduccion;
+        
+        const timerEl = document.getElementById('order-timer');
+        timerEl.style.width = Math.max(0, tiempoPedido) + "%";
+
+        if (tiempoPedido < 30) {
+          timerEl.style.background = "var(--rojo)";
+        } else {
+          timerEl.style.background = "var(--verde)";
+        }
+
+        if (tiempoPedido <= 0) {
+          clearInterval(timerInterval);
+          alert("¡Se fue el cliente! Se impacientó 😢");
+          tirarPlato();
+          generarNuevoPedido();
+        }
+      }, 100);
+    }
+
+    function addIngrediente(ing) {
+      platoEnConstruccion.push(ing);
+      actualizarPlatoVisual();
+    }
+
+    function actualizarPlatoVisual() {
+      const contenedor = document.getElementById('plate-slots');
+      if (platoEnConstruccion.length === 0) {
+        contenedor.innerHTML = '<span style="color: #aaa; font-size: 1rem;">Haz clic en los ingredientes abajo...</span>';
+      } else {
+        contenedor.innerHTML = platoEnConstruccion.map(i => `<span>${i}</span>`).join(" + ");
+      }
+    }
+
+    function tirarPlato() {
+      platoEnConstruccion = [];
+      actualizarPlatoVisual();
+    }
+
+    function servirPlato() {
+      if (!pedidoActual) return;
+
+      // Validar si tiene los ingredientes necesarios
+      const coincide = pedidoActual.ingredientes.every(ing => platoEnConstruccion.includes(ing)) &&
+                       platoEnConstruccion.length === pedidoActual.ingredientes.length;
+
+      if (coincide) {
+        clearInterval(timerInterval);
+        jugador.dinero += pedidoActual.precio;
+        jugador.platosServidos += 1;
+
+        document.getElementById('hud-money').innerText = jugador.dinero;
+        document.getElementById('hud-plates').innerText = jugador.platosServidos;
+
+        // Meta de caja sorpresa cada 3 platos en este prototipo
+        if (jugador.platosServidos % 3 === 0) {
+          document.getElementById('caja-banner').style.display = "block";
+        }
+
+        tirarPlato();
+        generarNuevoPedido();
+      } else {
+        alert("¡Receta equivocada! Revisa bien la comanda arriba.");
+      }
+    }
+
+    function abrirCajaSorpresa() {
+      document.getElementById('caja-banner').style.display = "none";
+      jugador.poderGuardado = "Reloj Congelante";
+      document.getElementById('hud-power').innerText = "⏱️ Reloj Congelante";
+      document.getElementById('btn-activar-poder').style.display = "inline-block";
+      alert("🎁 ¡Abriste una Caja Misteriosa y ganaste el poder: RELOJ CONGELANTE! Puedes activarlo cuando quieras.");
+    }
+
+    function usarPoder() {
+      if (jugador.poderGuardado) {
+        tiempoRalentizado = true;
+        document.getElementById('btn-activar-poder').style.display = "none";
+        document.getElementById('hud-power').innerText = "ACTIVADO (10s)";
+
+        setTimeout(() => {
+          tiempoRalentizado = false;
+          jugador.poderGuardado = null;
+          document.getElementById('hud-power').innerText = "Ninguno";
+          alert("⏱️ El poder de ralentización ha terminado.");
+        }, 10000);
+      }
+    }
+  </script>
+</body>
+</html>
