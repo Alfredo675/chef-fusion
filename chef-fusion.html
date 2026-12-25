@@ -67,7 +67,7 @@
       color: #1a0826;
       border: 3px solid #fff;
       padding: 12px 28px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       border-radius: 16px;
       cursor: pointer;
@@ -93,12 +93,37 @@
       box-shadow: 0 6px 0 #5e258a;
     }
 
-    /* Pantalla 1: Personajes */
+    /* PESTAÑAS LOGIN / REGISTRO */
+    .tabs-auth {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid var(--morado-neon);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+
+    .tab-btn.active {
+      background: var(--amarillo);
+      color: #111;
+      border-color: #fff;
+      box-shadow: 0 0 15px var(--amarillo);
+    }
+
     .avatar-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin: 20px 0;
+      margin: 15px 0;
     }
 
     .avatar-card {
@@ -118,22 +143,22 @@
     }
 
     .avatar-icon {
-      font-size: 3rem;
+      font-size: 2.8rem;
       display: block;
       margin-bottom: 5px;
     }
 
-    input[type="text"] {
+    input[type="text"], input[type="password"] {
       width: 100%;
       padding: 14px;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: bold;
       border-radius: 14px;
       border: 3px solid var(--amarillo);
       background: #120622;
       color: var(--amarillo);
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       outline: none;
       box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
     }
@@ -146,18 +171,12 @@
       border: 2px solid var(--morado-neon);
       padding: 12px 20px;
       border-radius: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       font-size: 1.2rem;
       font-weight: bold;
     }
 
-    .hud-stat {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* ZONA DEL CLIENTE (ESTILO BLOOKET) */
+    /* RESTAURANTE Y CLIENTES */
     .restaurante-escena {
       background: linear-gradient(180deg, #1f0b38 0%, #3b1768 100%);
       border: 3px solid var(--morado-neon);
@@ -192,7 +211,7 @@
     }
 
     .cliente-nombre {
-      font-size: 1rem;
+      font-size: 0.95rem;
       background: rgba(0,0,0,0.6);
       padding: 3px 12px;
       border-radius: 10px;
@@ -200,7 +219,6 @@
       margin-top: 5px;
     }
 
-    /* Globito de Diálogo */
     .bocadillo-pedido {
       background: #ffffff;
       color: #1a0826;
@@ -237,7 +255,6 @@
       color: #333;
     }
 
-    /* Animación de Salida / Despedida */
     .cliente-feliz {
       transform: scale(1.2) translateY(-30px);
       opacity: 0;
@@ -258,7 +275,6 @@
       100% { opacity: 0; transform: translateY(-70px) scale(1.3); }
     }
 
-    /* Plato en Construcción */
     .mesa-trabajo {
       background: rgba(255, 255, 255, 0.08);
       border: 3px dashed var(--amarillo);
@@ -274,7 +290,6 @@
       box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
     }
 
-    /* Barra de Tiempo Más Relajada */
     .paciencia-bar-bg {
       width: 100%;
       height: 12px;
@@ -292,7 +307,6 @@
       transition: width 0.2s linear;
     }
 
-    /* Botones de Ingredientes */
     .ingredientes-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -334,12 +348,6 @@
       cursor: pointer;
       box-shadow: 0 0 20px var(--amarillo);
       display: none;
-      animation: brillo 1.5s infinite alternate;
-    }
-
-    @keyframes brillo {
-      0% { transform: scale(1); filter: brightness(1); }
-      100% { transform: scale(1.02); filter: brightness(1.2); }
     }
 
     .oculto { display: none; }
@@ -347,37 +355,50 @@
 </head>
 <body>
 
-  <!-- PANTALLA 1: CREADOR DE CHEF -->
+  <!-- PANTALLA 1: CUENTAS (CREAR O INICIAR SESIÓN) -->
   <div class="card" id="screen-setup">
     <h1>🍳 Chef Fusión ✨</h1>
-    <p>¡Elige tu identidad de chef y entra a la cocina!</p>
+    <p>Guarda tu restaurante y no pierdas tus monedas</p>
 
-    <input type="text" id="player-name" placeholder="Tu Nombre de Chef..." maxlength="14">
-
-    <div class="avatar-grid">
-      <div class="avatar-card selected" onclick="selectAvatar(this, '🧙‍♂️ Chef Brujo')">
-        <span class="avatar-icon">🧙‍♂️</span>
-        <strong>Chef Brujo</strong>
-        <p style="font-size:0.8rem; color:#d2b5f9;">Pociones y magia</p>
-      </div>
-      <div class="avatar-card" onclick="selectAvatar(this, '🕵️‍♂️ Chef Espía')">
-        <span class="avatar-icon">🕵️‍♂️</span>
-        <strong>Chef Espía</strong>
-        <p style="font-size:0.8rem; color:#d2b5f9;">Gadgets y sigilo</p>
-      </div>
-      <div class="avatar-card" onclick="selectAvatar(this, '🚀 Chef Galáctico')">
-        <span class="avatar-icon">🚀</span>
-        <strong>Chef Galáctico</strong>
-        <p style="font-size:0.8rem; color:#d2b5f9;">Recetas cósmicas</p>
-      </div>
-      <div class="avatar-card" onclick="selectAvatar(this, '🥷 Chef Ninja')">
-        <span class="avatar-icon">🥷</span>
-        <strong>Chef Ninja</strong>
-        <p style="font-size:0.8rem; color:#d2b5f9;">Velocidad katana</p>
-      </div>
+    <div class="tabs-auth">
+      <button class="tab-btn active" id="tab-registro" onclick="cambiarModoAuth('registro')">✨ Crear Cuenta</button>
+      <button class="tab-btn" id="tab-login" onclick="cambiarModoAuth('login')">🔑 Iniciar Sesión</button>
     </div>
 
-    <button class="btn" onclick="guardarPerfil()">¡ENTRAR AL LOBBY! ➡️</button>
+    <!-- Formulario Registro -->
+    <div id="form-registro">
+      <input type="text" id="reg-name" placeholder="Tu Nombre de Chef..." maxlength="14">
+      <input type="password" id="reg-pass" placeholder="Crea una Contraseña secreta...">
+
+      <div style="font-size: 0.95rem; margin: 10px 0; color: var(--amarillo);">Elige tu Arquetipo de Chef:</div>
+      <div class="avatar-grid">
+        <div class="avatar-card selected" onclick="selectAvatar(this, '🧙‍♂️ Chef Brujo')">
+          <span class="avatar-icon">🧙‍♂️</span>
+          <strong>Chef Brujo</strong>
+        </div>
+        <div class="avatar-card" onclick="selectAvatar(this, '🕵️‍♂️ Chef Espía')">
+          <span class="avatar-icon">🕵️‍♂️</span>
+          <strong>Chef Espía</strong>
+        </div>
+        <div class="avatar-card" onclick="selectAvatar(this, '🚀 Chef Galáctico')">
+          <span class="avatar-icon">🚀</span>
+          <strong>Chef Galáctico</strong>
+        </div>
+        <div class="avatar-card" onclick="selectAvatar(this, '🥷 Chef Ninja')">
+          <span class="avatar-icon">🥷</span>
+          <strong>Chef Ninja</strong>
+        </div>
+      </div>
+
+      <button class="btn" onclick="registrarCuenta()">¡CREAR CUENTA Y ENTRAR! ➡️</button>
+    </div>
+
+    <!-- Formulario Iniciar Sesión -->
+    <div id="form-login" class="oculto">
+      <input type="text" id="login-name" placeholder="Tu Nombre de Chef...">
+      <input type="password" id="login-pass" placeholder="Tu Contraseña...">
+      <button class="btn" onclick="iniciarSesion()">¡ENTRAR A MI RESTAURANTE! ➡️</button>
+    </div>
   </div>
 
   <!-- PANTALLA 2: LOBBY -->
@@ -389,24 +410,25 @@
       <button class="btn" onclick="iniciarJuego('solo')">👤 Jugar Solo</button>
       <button class="btn btn-secundario" onclick="crearSala()">👑 Crear Sala Amigos</button>
       <button class="btn btn-secundario" onclick="unirseSala()">🔑 Unirse con Código</button>
+      <button class="btn" style="background:#555; color:#fff; font-size:1rem; padding:8px;" onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
     </div>
 
     <div id="codigo-box" style="margin-top: 20px; font-size: 1.2rem; color: var(--amarillo); display: none;"></div>
   </div>
 
-  <!-- PANTALLA 3: RESTAURANTE EN VIVO (BLOOKET STYLE) -->
+  <!-- PANTALLA 3: RESTAURANTE EN VIVO -->
   <div class="card oculto" id="screen-game">
     <div class="hud">
-      <div class="hud-stat">💰 <span id="hud-money" style="color:var(--amarillo)">0</span></div>
-      <div class="hud-stat">🍽️ Platos: <span id="hud-plates" style="color:var(--verde)">0</span></div>
-      <div class="hud-stat">⚡ <span id="hud-power" style="color:var(--celeste)">Listo</span></div>
+      <div>💰 <span id="hud-money" style="color:var(--amarillo)">0</span></div>
+      <div>🍽️ Platos: <span id="hud-plates" style="color:var(--verde)">0</span></div>
+      <div>⚡ <span id="hud-power" style="color:var(--celeste)">Listo</span></div>
     </div>
 
     <div id="caja-banner" class="caja-banner" onclick="abrirCajaSorpresa()">
-      🎁 ¡CAJA MISTERIOSA GANADA! Toca aquí para abrir tu poder
+      🎁 ¡CAJA MISTERIOSA GANADA! Toca aquí para abrirla
     </div>
 
-    <!-- ESCENA DEL CLIENTE QUE LLEGA AL MOSTRADOR -->
+    <!-- Escena Blooket -->
     <div class="restaurante-escena" id="escena">
       <div class="cliente-box" id="cliente-contenedor">
         <div class="cliente-avatar" id="cliente-emoji">👾</div>
@@ -419,7 +441,6 @@
       </div>
     </div>
 
-    <!-- TIEMPO RELAJADO -->
     <div class="paciencia-bar-bg">
       <div class="paciencia-bar" id="order-timer"></div>
     </div>
@@ -457,6 +478,8 @@
       poderGuardado: null
     };
 
+    let arquetipoSeleccionado = "🧙‍♂️ Chef Brujo";
+
     const CLIENTES = [
       { emoji: "👾", nombre: "Alien Glurp" },
       { emoji: "🐉", nombre: "Dragoncito Pyro" },
@@ -479,18 +502,91 @@
     let timerInterval = null;
     let congelado = false;
 
+    // SISTEMA DE CUENTAS (GUARDADO LOCAL EN EL NAVEGADOR)
+    function cambiarModoAuth(modo) {
+      document.getElementById('tab-registro').classList.toggle('active', modo === 'registro');
+      document.getElementById('tab-login').classList.toggle('active', modo === 'login');
+      document.getElementById('form-registro').classList.toggle('oculto', modo !== 'registro');
+      document.getElementById('form-login').classList.toggle('oculto', modo !== 'login');
+    }
+
     function selectAvatar(el, arq) {
       document.querySelectorAll('.avatar-card').forEach(c => c.classList.remove('selected'));
       el.classList.add('selected');
-      jugador.arquetipo = arq;
+      arquetipoSeleccionado = arq;
     }
 
-    function guardarPerfil() {
-      const nom = document.getElementById('player-name').value.trim();
-      if (nom) jugador.nombre = nom;
+    function registrarCuenta() {
+      const nom = document.getElementById('reg-name').value.trim();
+      const pass = document.getElementById('reg-pass').value.trim();
+
+      if (!nom || !pass) {
+        alert("¡Por favor escribe un nombre y una contraseña!");
+        return;
+      }
+
+      // Guardar en almacenamiento
+      const datosCuenta = {
+        nombre: nom,
+        pass: pass,
+        arquetipo: arquetipoSeleccionado,
+        dinero: 0,
+        platos: 0
+      };
+
+      localStorage.setItem("chef_account_" + nom.toLowerCase(), JSON.stringify(datosCuenta));
+      cargarDatosYEntrar(datosCuenta);
+    }
+
+    function iniciarSesion() {
+      const nom = document.getElementById('login-name').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+
+      if (!nom || !pass) {
+        alert("Escribe tu nombre y tu contraseña");
+        return;
+      }
+
+      const cuentaGuardada = localStorage.getItem("chef_account_" + nom.toLowerCase());
+      if (!cuentaGuardada) {
+        alert("No encontramos ninguna cuenta con ese nombre. ¡Crea una en la pestaña de registro!");
+        return;
+      }
+
+      const datos = JSON.parse(cuentaGuardada);
+      if (datos.pass !== pass) {
+        alert("¡Contraseña incorrecta! Intenta de nuevo.");
+        return;
+      }
+
+      cargarDatosYEntrar(datos);
+    }
+
+    function cargarDatosYEntrar(datos) {
+      jugador.nombre = datos.nombre;
+      jugador.arquetipo = datos.arquetipo;
+      jugador.dinero = datos.dinero || 0;
+      jugador.platosServidos = datos.platos || 0;
+
       document.getElementById('screen-setup').classList.add('oculto');
       document.getElementById('screen-lobby').classList.remove('oculto');
-      document.getElementById('saludo-chef').innerText = `¡Bienvenida, ${jugador.nombre}!`;
+      document.getElementById('saludo-chef').innerText = `¡Bienvenida, ${jugador.nombre} (${jugador.arquetipo})!\nTienes $${jugador.dinero} guardados.`;
+    }
+
+    function cerrarSesion() {
+      document.getElementById('screen-lobby').classList.add('oculto');
+      document.getElementById('screen-setup').classList.remove('oculto');
+    }
+
+    function guardarProgreso() {
+      const clave = "chef_account_" + jugador.nombre.toLowerCase();
+      const datos = localStorage.getItem(clave);
+      if (datos) {
+        let obj = JSON.parse(datos);
+        obj.dinero = jugador.dinero;
+        obj.platos = jugador.platosServidos;
+        localStorage.setItem(clave, JSON.stringify(obj));
+      }
     }
 
     function crearSala() {
@@ -508,6 +604,8 @@
     function iniciarJuego() {
       document.getElementById('screen-lobby').classList.add('oculto');
       document.getElementById('screen-game').classList.remove('oculto');
+      document.getElementById('hud-money').innerText = jugador.dinero;
+      document.getElementById('hud-plates').innerText = jugador.platosServidos;
       siguienteCliente();
     }
 
@@ -530,18 +628,16 @@
         avatarEl.style.opacity = "1";
       }, 150);
 
-      // Tiempo más tranquilo y relajado (dura bastante más)
       tiempoRestante = 100;
       clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         if (!congelado) {
-          tiempoRestante -= 0.35; // Ritmo suave
+          tiempoRestante -= 0.35;
           const t = document.getElementById('order-timer');
           t.style.width = Math.max(0, tiempoRestante) + "%";
 
           if (tiempoRestante <= 0) {
             clearInterval(timerInterval);
-            // El cliente se va tranquilo a dar una vuelta en vez de perder abruptamente
             avatarEl.classList.add('cliente-feliz');
             setTimeout(siguienteCliente, 600);
           }
@@ -582,10 +678,9 @@
         document.getElementById('hud-money').innerText = jugador.dinero;
         document.getElementById('hud-plates').innerText = jugador.platosServidos;
 
-        // Efecto de moneda brillante volando
+        guardarProgreso();
         lanzarMonedaAnimada(`+$${pedidoActual.precio} 🌟`);
 
-        // Cliente se va feliz y sonriendo
         const avatar = document.getElementById('cliente-contenedor');
         avatar.classList.add('cliente-feliz');
 
