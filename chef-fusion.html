@@ -93,6 +93,21 @@
       box-shadow: 0 6px 0 #5e258a;
     }
 
+    .btn-pausa {
+      background: #444;
+      color: #fff;
+      border: 2px solid #bbb;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-pausa:hover {
+      background: #666;
+    }
+
     /* PESTAÑAS LOGIN / REGISTRO */
     .tabs-auth {
       display: flex;
@@ -167,12 +182,13 @@
     .hud {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       background: rgba(0, 0, 0, 0.5);
       border: 2px solid var(--morado-neon);
-      padding: 12px 20px;
+      padding: 10px 16px;
       border-radius: 16px;
       margin-bottom: 15px;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: bold;
     }
 
@@ -350,12 +366,46 @@
       display: none;
     }
 
+    /* MODAL DE PAUSA */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(10, 5, 20, 0.85);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: #241142;
+      border: 4px solid var(--amarillo);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    }
+
     .oculto { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- PANTALLA 1: CUENTAS (CREAR O INICIAR SESIÓN) -->
+  <!-- MODAL DE PAUSA -->
+  <div id="modal-pausa" class="modal-overlay oculto">
+    <div class="modal-box">
+      <h2 style="color:var(--amarillo); font-size:2.2rem; margin-bottom:10px;">⏸️ JUEGO EN PAUSA</h2>
+      <p style="color:#ddd; margin-bottom:25px;">Tómate tu tiempo. El juego está completamente detenido.</p>
+      
+      <button class="btn" style="width:100%; margin-bottom:10px;" onclick="reanudarJuego()">▶️ Continuar Cocinando</button>
+      <button class="btn btn-secundario" style="width:100%;" onclick="salirAlLobby()">🏠 Guardar y Salir al Lobby</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 1: CUENTAS -->
   <div class="card" id="screen-setup">
     <h1>🍳 Chef Fusión ✨</h1>
     <p>Guarda tu restaurante y no pierdas tus monedas</p>
@@ -422,6 +472,7 @@
       <div>💰 <span id="hud-money" style="color:var(--amarillo)">0</span></div>
       <div>🍽️ Platos: <span id="hud-plates" style="color:var(--verde)">0</span></div>
       <div>⚡ <span id="hud-power" style="color:var(--celeste)">Listo</span></div>
+      <button class="btn-pausa" onclick="pausarJuego()">⏸️ Pausa</button>
     </div>
 
     <div id="caja-banner" class="caja-banner" onclick="abrirCajaSorpresa()">
@@ -501,8 +552,9 @@
     let tiempoRestante = 100;
     let timerInterval = null;
     let congelado = false;
+    let enPausa = false;
 
-    // SISTEMA DE CUENTAS (GUARDADO LOCAL EN EL NAVEGADOR)
+    // SISTEMA DE CUENTAS
     function cambiarModoAuth(modo) {
       document.getElementById('tab-registro').classList.toggle('active', modo === 'registro');
       document.getElementById('tab-login').classList.toggle('active', modo === 'login');
@@ -525,7 +577,6 @@
         return;
       }
 
-      // Guardar en almacenamiento
       const datosCuenta = {
         nombre: nom,
         pass: pass,
@@ -589,6 +640,27 @@
       }
     }
 
+    // PAUSA Y REANUDAR
+    function pausarJuego() {
+      enPausa = true;
+      document.getElementById('modal-pausa').classList.remove('oculto');
+    }
+
+    function reanudarJuego() {
+      enPausa = false;
+      document.getElementById('modal-pausa').classList.add('oculto');
+    }
+
+    function salirAlLobby() {
+      enPausa = false;
+      clearInterval(timerInterval);
+      guardarProgreso();
+      document.getElementById('modal-pausa').classList.add('oculto');
+      document.getElementById('screen-game').classList.add('oculto');
+      document.getElementById('screen-lobby').classList.remove('oculto');
+      document.getElementById('saludo-chef').innerText = `¡Bienvenida, ${jugador.nombre} (${jugador.arquetipo})!\nTienes $${jugador.dinero} guardados.`;
+    }
+
     function crearSala() {
       const cod = "#FUSION-" + Math.floor(100 + Math.random() * 900);
       const b = document.getElementById('codigo-box');
@@ -631,7 +703,7 @@
       tiempoRestante = 100;
       clearInterval(timerInterval);
       timerInterval = setInterval(() => {
-        if (!congelado) {
+        if (!congelado && !enPausa) {
           tiempoRestante -= 0.35;
           const t = document.getElementById('order-timer');
           t.style.width = Math.max(0, tiempoRestante) + "%";
@@ -646,6 +718,7 @@
     }
 
     function addIngrediente(ing) {
+      if (enPausa) return;
       platoEnConstruccion.push(ing);
       actualizarMesa();
     }
@@ -660,12 +733,13 @@
     }
 
     function tirarPlato() {
+      if (enPausa) return;
       platoEnConstruccion = [];
       actualizarMesa();
     }
 
     function servirPlato() {
-      if (!pedidoActual) return;
+      if (!pedidoActual || enPausa) return;
 
       const correcto = pedidoActual.ingredientes.every(i => platoEnConstruccion.includes(i)) &&
                        platoEnConstruccion.length === pedidoActual.ingredientes.length;
@@ -714,7 +788,7 @@
     }
 
     function usarPoder() {
-      if (jugador.poderGuardado) {
+      if (jugador.poderGuardado && !enPausa) {
         congelado = true;
         document.getElementById('btn-activar-poder').style.display = "none";
         document.getElementById('hud-power').innerText = "CONGELADO ❄️";
